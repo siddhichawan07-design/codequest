@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODE QUEST // Escape the Mainframe — College IT Fest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation / Persistent HUD -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="brand-btn" id="btn-home" title="Return to Mission Briefing">
+        <span class="brand-pulse"></span>
+        <span class="brand-text">
+          <span class="brand-title">CODE QUEST</span>
+          <span class="brand-sub">ESCAPE THE MAINFRAME</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-center" id="hud-progress-wrap" hidden>
+      <div class="node-strip" id="hud-nodes" aria-label="Level Progress"></div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="hud-chip" id="hud-team-chip" hidden>
+        <span class="hud-label">STUDENT</span>
+        <span class="hud-val" id="hud-team-name">—</span>
+      </div>
+      <div class="hud-chip hud-chip-score" id="hud-score-chip" hidden>
+        <span class="hud-label">SCORE</span>
+        <span class="hud-val" id="hud-score">0</span>
+        <span class="hud-max">/ 2100</span>
+      </div>
+      <div class="hud-chip" id="hud-timer-chip" hidden>
+        <span class="hud-label">TIME</span>
+        <span class="hud-val mono" id="hud-timer">00:00</span>
+      </div>
+      <button class="icon-btn" id="btn-map" title="Mission Map & Levels">
+        <span>🗺️</span>
+        <span class="btn-label">Map</span>
+      </button>
+      <button class="icon-btn" id="btn-leaderboard" title="Fest Leaderboard">
+        <span>🏆</span>
+        <span class="btn-label">Board</span>
+      </button>
+      <button class="icon-btn" id="btn-sound" title="Toggle Sound FX" aria-pressed="true">
+        <span id="sound-icon">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Viewport -->
+  <main class="app-main" id="app-main">
+    <!-- Landing / Briefing Screen -->
+    <section class="screen screen-landing" id="screen-landing">
+      <div class="hero-card">
+        <div class="fest-pill">
+          <span class="dot-live"></span>
+          COLLEGE IT FEST • FLAGSHIP CODING ARENA
+        </div>
+        <h1 class="hero-title">
+          CODE QUEST<span class="accent-cyan">:</span><br />
+          <span class="hero-gradient">ESCAPE THE MAINFRAME</span>
+        </h1>
+        <p class="hero-desc">
+          You're locked inside the campus puzzle vault! Play through 8 fun mini-games — from decoding
+          everyday tech emojis to guiding a tiny robot and opening the Server Room door.
+          <strong>No coding experience is needed in Beginner mode!</strong>
+        </p>
+
+        <!-- Tier Summary Strip -->
+        <div class="tier-strip">
+          <div class="tier-card tier-rookie">
+            <div class="tier-badge">TIER 1 • ROOKIE</div>
+            <div class="tier-info">Levels 1–4 • Easy • <strong>100 base + speed bonus</strong></div>
+            <div class="tier-names">Emoji Decoder • Password Cracker • Bug Hunt • Code Jumble</div>
+          </div>
+          <div class="tier-card tier-hacker">
+            <div class="tier-badge">TIER 2 • HACKER</div>
+            <div class="tier-info">Levels 5–7 • Medium • <strong>200 base + speed bonus</strong></div>
+            <div class="tier-names">Robot Maze • Typing Speed Coder • Logic Gate Builder</div>
+          </div>
+          <div class="tier-card tier-boss">
+            <div class="tier-badge">TIER 3 • BOSS</div>
+            <div class="tier-info">Level 8 • Final Fusion • <strong>400 base + speed bonus</strong></div>
+            <div class="tier-names">Escape the Server Room (Combines all 7 skills!)</div>
+          </div>
+        </div>
+
+        <!-- Team Entry Form -->
+        <form class="start-form" id="start-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="team-input">STUDENT NICKNAME (3–10 CHARACTERS)</label>
+              <input
+                type="text"
+                id="team-input"
+                minlength="3"
+                maxlength="10"
+                pattern="[A-Za-z0-9_\-]{3,10}"
+                title="Use 3–10 letters, numbers, underscores, or hyphens."
+                placeholder="e.g., bytefox"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <div class="input-group">
+              <label for="dept-input">YEAR OF STUDY</label>
+              <select id="dept-input" required>
+                <option value="" disabled selected>Choose your year</option>
+                <option value="FY">FY · First Year</option>
+                <option value="SY">SY · Second Year</option>
+                <option value="TY">TY · Third Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="difficulty-row" role="radiogroup" aria-label="Difficulty Mode">
+            <label class="diff-card active" id="diff-card-beginner">
+              <input type="radio" name="difficulty" value="beginner" checked />
+              <div class="diff-head">
+                <span class="diff-title">🌱 Beginner (Recommended)</span>
+                <span class="diff-badge rookie">Same Points!</span>
+              </div>
+              <p class="diff-desc">Plain English, everyday tech puzzles, gentle clues. Great for first-time players & non-coders!</p>
+            </label>
+            <label class="diff-card" id="diff-card-pro">
+              <input type="radio" name="difficulty" value="pro" />
+              <div class="diff-head">
+                <span class="diff-title">⚡ Pro</span>
+                <span class="diff-badge hacker">Classic Challenge</span>
+              </div>
+              <p class="diff-desc">Code tracing, loops, cipher locks, and tougher logic circuits for experienced coders.</p>
+            </label>
+          </div>
+
+          <div class="start-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-start-quest">
+              <span class="btn-glow"></span>
+              ⚡ ENTER THE MAINFRAME
+            </button>
+            <button type="button" class="btn btn-ghost btn-lg" id="btn-resume-quest" hidden>
+              ▶ RESUME RUN (<span id="resume-info"></span>)
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-rules">
+              📜 Event Rules & Scoring
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Active Level Screen -->
+    <section class="screen screen-level" id="screen-level" hidden>
+      <div class="level-shell">
+        <div class="level-header">
+          <div class="level-meta">
+            <span class="tier-tag" id="lvl-tier-tag">ROOKIE</span>
+            <span class="level-num" id="lvl-num-tag">LEVEL 01 / 08</span>
+            <span class="level-pts-badge" id="lvl-pts-tag">+100 PTS</span>
+          </div>
+          <h2 class="level-title" id="lvl-title">Emoji Decoder</h2>
+          <p class="level-subtitle" id="lvl-subtitle"></p>
+        </div>
+
+        <div class="level-toolbar">
+          <button class="btn btn-sm btn-outline tap-btn" id="btn-hint">💡 Hint (-10 pts)</button>
+          <span class="level-live-pts" id="lvl-live-pts">Level Score: 100 / 100</span>
+          <div class="hint-banner" id="hint-banner" hidden></div>
+        </div>
+
+        <!-- Dynamic Game Stage -->
+        <div class="game-stage" id="game-stage"></div>
+      </div>
+    </section>
+
+    <!-- Victory / Escape Screen -->
+    <section class="screen screen-victory" id="screen-victory" hidden>
+      <div class="victory-card">
+        <div class="victory-badge">🔓 MAINFRAME BREACHED • MISSION COMPLETE</div>
+        <h1 class="victory-title">YOU ESCAPED THE MAINFRAME!</h1>
+        <p class="victory-sub" id="victory-sub"></p>
+
+        <div class="victory-stats">
+          <div class="stat-box stat-highlight">
+            <span class="stat-label">FINAL SCORE</span>
+            <span class="stat-value" id="vic-score">2100</span>
+            <span class="stat-sub">up to 2,100 pts, including speed bonuses</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">ESCAPE TIME</span>
+            <span class="stat-value mono" id="vic-time">00:00</span>
+            <span class="stat-sub">tie-breaker clock</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">HINTS USED</span>
+            <span class="stat-value" id="vic-hints">0</span>
+            <span class="stat-sub">clean run bonus check</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">RANK TITLE</span>
+            <span class="stat-value" id="vic-rank">APEX ARCHITECT</span>
+            <span class="stat-sub">event classification</span>
+          </div>
+        </div>
+
+        <div class="victory-breakdown" id="victory-breakdown"></div>
+
+        <div class="victory-actions">
+          <button class="btn btn-primary" id="btn-vic-leaderboard">🏆 View Fest Leaderboard</button>
+          <button class="btn btn-outline" id="btn-copy-score">📋 Copy Official Score Card</button>
+          <button class="btn btn-ghost" id="btn-new-team">🔄 New Student Run</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Level Complete Celebration Overlay -->
+  <div class="modal-backdrop" id="modal-level-clear" hidden>
+    <div class="modal-card modal-clear">
+      <div class="clear-burst">⚡ NODE BREACHED</div>
+      <h2 id="clear-title">Level Complete!</h2>
+      <p id="clear-msg"></p>
+      <div class="clear-points-pill">
+        +<span id="clear-pts">100</span> POINTS AWARDED
+      </div>
+      <div class="clear-total">
+        Total Score: <strong id="clear-total-score">100</strong> / 2100
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary btn-lg" id="btn-next-level">
+          Proceed to Next Level →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission Map Modal -->
+  <div class="modal-backdrop" id="modal-map" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>🗺️ Mainframe Breach Map</h3>
+          <p class="modal-sub">Eight security nodes. Clear each one to unlock the next.</p>
+        </div>
+        <button class="close-btn" data-close="modal-map">✕</button>
+      </div>
+      <div class="map-grid" id="map-grid"></div>
+      <div class="organizer-bar">
+        <span>Levels unlock in order as you clear each challenge.</span>
+        <button class="btn btn-sm btn-danger-outline" id="btn-reset-run">Reset Current Run</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div class="modal-backdrop" id="modal-leaderboard" hidden>
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3>🏆 College IT Fest — Scoreboard</h3>
+          <p class="modal-sub">Sorted by Highest Points, then Fastest Escape Time, then Fewest Hints.</p>
+        </div>
+        <button class="close-btn" data-close="modal-leaderboard">✕</button>
+      </div>
+      <div class="board-wrap" id="leaderboard-body"></div>
+      <div class="modal-actions between">
+        <button class="btn btn-sm btn-danger-outline" id="btn-clear-board">Clear Local Board</button>
+        <button class="btn btn-sm btn-outline" data-close="modal-leaderboard">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="modal-rules" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>📜 Event Briefing & Winner Rules</h3>
+          <p class="modal-sub">CODE QUEST: ESCAPE THE MAINFRAME</p>
+        </div>
+        <button class="close-btn" data-close="modal-rules">✕</button>
+      </div>
+      <div class="rules-body">
+        <div class="rule-item">
+          <span class="rule-num">01</span>
+          <div>
+            <strong>8 Fun Mini-Games (Beginner or Pro):</strong> Pick <strong>Beginner</strong> if you're new to coding (everyday words, friendly steps, plain English) or <strong>Pro</strong> for harder code puzzles. Points are the same in both modes!
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">02</span>
+          <div>
+            <strong>Points, Hints & Gentle Retries (up to 2,100):</strong>
+            <ul>
+              <li><span class="badge-inline rookie">Rookie (Lv 1–4)</span> — <strong>100 pts</strong> per level + speed bonus</li>
+              <li><span class="badge-inline hacker">Hacker (Lv 5–7)</span> — <strong>200 pts</strong> per level + speed bonus</li>
+              <li><span class="badge-inline boss">Boss (Lv 8)</span> — <strong>400 pts</strong> + speed bonus</li>
+            </ul>
+            A hint costs <strong>10 points</strong> (never below 0 for the level). Wrong tries cost at most <strong>2 points</strong> (capped at 20% of the level).
+          </div>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">03</span>
+          <div>
+            <strong>How the Winner is Decided:</strong> Highest total points wins! If two players tie on points, the player with the <strong>fastest total time</strong> wins.
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close="modal-rules">Got It, Let's Play!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/levels/level1-emoji.js"></script>
+  <script src="js/levels/level2-password.js"></script>
+  <script src="js/levels/level3-bughunt.js"></script>
+  <script src="js/levels/level4-jumble.js"></script>
+  <script src="js/levels/level5-maze.js"></script>
+  <script src="js/levels/level6-typing.js"></script>
+  <script src="js/levels/level7-logic.js"></script>
+  <script src="js/levels/level8-boss.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
